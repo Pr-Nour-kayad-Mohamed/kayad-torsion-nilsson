@@ -24,7 +24,8 @@ static double D0[DMAX][DMAX];
 static double D1[DMAX][DMAX];
 static double LA[DMAX][DMAX];
 
-/*@ assigns A[0..128-1][0..128-1]; */
+/*@ requires \valid(&A[0..127][0..127]);
+    assigns A[0..128-1][0..128-1]; */
 static void zero_mat(double A[DMAX][DMAX])
 {
     int i, j;
@@ -35,7 +36,8 @@ static void zero_mat(double A[DMAX][DMAX])
     }
 }
 
-/*@ requires 0 <= r < 64 && 0 <= c < 64;
+/*@ requires \valid(&A[0..127][0..127]);
+    requires 0 <= r < 64 && 0 <= c < 64;
     assigns A[2*r][2*c], A[2*r][2*c+1], A[2*r+1][2*c], A[2*r+1][2*c+1]; */
 static void put_block(double A[DMAX][DMAX], int r, int c, double a, double b)
 {
@@ -44,7 +46,8 @@ static void put_block(double A[DMAX][DMAX], int r, int c, double a, double b)
 }
 
 /* LA[0..n-1][0..n-1] (+)= A^T A, A de taille rows x n */
-/*@ requires 0 <= rows <= 128 && 0 <= n <= 128;
+/*@ requires \valid_read(&A[0..127][0..127]);
+    requires 0 <= rows <= 128 && 0 <= n <= 128;
     assigns LA[0..128-1][0..128-1]; */
 static void gram_cols(double A[DMAX][DMAX], int rows, int n, int add)
 {
@@ -62,7 +65,8 @@ static void gram_cols(double A[DMAX][DMAX], int rows, int n, int add)
 }
 
 /* LA[0..n-1][0..n-1] (+)= A A^T, A de taille n x cols */
-/*@ requires 0 <= cols <= 128 && 0 <= n <= 128;
+/*@ requires \valid_read(&A[0..127][0..127]);
+    requires 0 <= cols <= 128 && 0 <= n <= 128;
     assigns LA[0..128-1][0..128-1]; */
 static void gram_rows(double A[DMAX][DMAX], int n, int cols, int add)
 {
@@ -146,19 +150,28 @@ static int jacobi_logdet(int n, int *zm, double *sumlog)
     return 0;
 }
 
-/*@ requires 0 <= V <= 64 && 0 <= E <= 64 && 0 <= T <= 64;
-    assigns \nothing; */
+/*@ requires \valid_read(edges + (0..E-1)) && \valid_read(tris + (0..T-1));
+    assigns \nothing;
+    ensures \result == 1 ==> 1 <= V <= 64 && 1 <= E <= 64 && 0 <= T <= 64;
+    ensures \result == 1 ==> \forall integer i; 0 <= i < E ==> 0 <= edges[i].u < edges[i].v < V;
+    ensures \result == 1 ==> \forall integer i; 0 <= i < T ==>
+        0 <= tris[i].eij < E && 0 <= tris[i].ejk < E && 0 <= tris[i].eik < E; */
 static int validate(int V, int E, int T, const Edge *edges, const Tri *tris)
 {
     int e, t;
     if (V < 1 || V > NMAX || E < 1 || E > NMAX || T < 0 || T > NMAX) return 0;
-    /*@ loop invariant 0 <= e <= E; loop assigns e; loop variant E - e; */
+    /*@ loop invariant 0 <= e <= E;
+    loop invariant \forall integer i; 0 <= i < e ==> 0 <= edges[i].u < edges[i].v < V;
+    loop assigns e; loop variant E - e; */
     for (e = 0; e < E; e++) {
         double n2 = edges[e].c * edges[e].c + edges[e].s * edges[e].s;
         if (edges[e].u < 0 || edges[e].v >= V || edges[e].u >= edges[e].v) return 0;
         if (!isfinite(n2) || n2 < 1.0 - FLAT_TOL || n2 > 1.0 + FLAT_TOL) return 0;
     }
-    /*@ loop invariant 0 <= t <= T; loop assigns t; loop variant T - t; */
+    /*@ loop invariant 0 <= t <= T;
+    loop invariant \forall integer i; 0 <= i < t ==>
+        0 <= tris[i].eij < E && 0 <= tris[i].ejk < E && 0 <= tris[i].eik < E;
+    loop assigns t; loop variant T - t; */
     for (t = 0; t < T; t++) {
         int a = tris[t].eij, b = tris[t].ejk, c = tris[t].eik;
         double pr, pi, er, ei;
@@ -177,7 +190,9 @@ static int validate(int V, int E, int T, const Edge *edges, const Tri *tris)
 
 /*@ requires \valid_read(edges + (0..E-1)) && (T == 0 || \valid_read(tris + (0..T-1)));
     requires \valid(ln_tau) && \valid(b0) && \valid(b1) && \valid(b2);
-    ensures 0 <= \result <= 2; */
+    ensures 0 <= \result <= 2;
+    assigns D0[0..128-1][0..128-1], D1[0..128-1][0..128-1], LA[0..128-1][0..128-1],
+            *ln_tau, *b0, *b1, *b2; */
 int grid_torsion_eval(int V, int E, int T, const Edge *edges, const Tri *tris,
                       double *ln_tau, int *b0, int *b1, int *b2)
 {
