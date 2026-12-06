@@ -1,0 +1,16 @@
+ring14 Phi=0.0               rc=1 Betti_U=(1, 1, 0) ln_tau_C=+0.0000000000 ln_tau_Py=+2.6390573296
+ring14 Phi=0.1               rc=0 Betti_U=(0, 0, 0) ln_tau_C=-2.3030017944 ln_tau_Py=-2.3030017944
+ring14 Phi=0.5               rc=0 Betti_U=(0, 0, 0) ln_tau_C=-0.7035856351 ln_tau_Py=-0.7035856351
+ring14 Phi=1.0               rc=0 Betti_U=(0, 0, 0) ln_tau_C=-0.0420195058 ln_tau_Py=-0.0420195058
+ring14 Phi=2.0               rc=0 Betti_U=(0, 0, 0) ln_tau_C=+0.5205434343 ln_tau_Py=+0.5205434343
+ring14 Phi=3.0               rc=0 Betti_U=(0, 0, 0) ln_tau_C=+0.6906390244 ln_tau_Py=+0.6906390244
+torus4 (0.7,0.3)             rc=0 Betti_U=(0, 0, 0) ln_tau_C=+0.0000000000 ln_tau_Py=-0.0000000000
+torus4 (1.5,2.2)             rc=0 Betti_U=(0, 0, 0) ln_tau_C=-0.0000000000 ln_tau_Py=-0.0000000000
+torus4 (3.0,0.1)             rc=0 Betti_U=(0, 0, 0) ln_tau_C=-0.0000000000 ln_tau_Py=+0.0000000000
+torus4 (0.0,0.0)             rc=1 Betti_U=(1, 2, 1) ln_tau_C=+0.0000000000 ln_tau_Py=-0.8958797346
+ieee14 jauge pure            rc=1 Betti_U=(1, 2, 0) ln_tau_C=+0.0000000000 ln_tau_Py=+2.8341735902
+ring64 (taille max)          rc=0 Betti_U=(0, 0, 0) ln_tau_C=+0.1459875909 ln_tau_Py=+0.1459875909
+entree invalide u>=v       -> rc=2
+entree invalide V>NMAX     -> rc=2
+entree invalide non plat   -> rc=2
+OK : 12 cas compares, ecart max |ln_tau_C - ln_tau_Py| = 3.97e-12
