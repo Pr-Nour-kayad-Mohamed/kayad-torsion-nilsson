@@ -24,18 +24,18 @@ static double D0[DMAX][DMAX];
 static double D1[DMAX][DMAX];
 static double LA[DMAX][DMAX];
 
-/*@ assigns A[0..DMAX-1][0..DMAX-1]; */
+/*@ assigns A[0..128-1][0..128-1]; */
 static void zero_mat(double A[DMAX][DMAX])
 {
     int i, j;
-    /*@ loop invariant 0 <= i <= DMAX; loop assigns i, j, A[0..DMAX-1][0..DMAX-1]; loop variant DMAX - i; */
+    /*@ loop invariant 0 <= i <= 128; loop assigns i, j, A[0..128-1][0..128-1]; loop variant 128 - i; */
     for (i = 0; i < DMAX; i++) {
-        /*@ loop invariant 0 <= j <= DMAX; loop assigns j, A[i][0..DMAX-1]; loop variant DMAX - j; */
+        /*@ loop invariant 0 <= j <= 128; loop assigns j, A[i][0..128-1]; loop variant 128 - j; */
         for (j = 0; j < DMAX; j++) A[i][j] = 0.0;
     }
 }
 
-/*@ requires 0 <= r < NMAX && 0 <= c < NMAX;
+/*@ requires 0 <= r < 64 && 0 <= c < 64;
     assigns A[2*r][2*c], A[2*r][2*c+1], A[2*r+1][2*c], A[2*r+1][2*c+1]; */
 static void put_block(double A[DMAX][DMAX], int r, int c, double a, double b)
 {
@@ -44,14 +44,14 @@ static void put_block(double A[DMAX][DMAX], int r, int c, double a, double b)
 }
 
 /* LA[0..n-1][0..n-1] (+)= A^T A, A de taille rows x n */
-/*@ requires 0 <= rows <= DMAX && 0 <= n <= DMAX;
-    assigns LA[0..DMAX-1][0..DMAX-1]; */
+/*@ requires 0 <= rows <= 128 && 0 <= n <= 128;
+    assigns LA[0..128-1][0..128-1]; */
 static void gram_cols(double A[DMAX][DMAX], int rows, int n, int add)
 {
     int p, q, r;
-    /*@ loop invariant 0 <= p <= n; loop assigns p, q, r, LA[0..DMAX-1][0..DMAX-1]; loop variant n - p; */
+    /*@ loop invariant 0 <= p <= n; loop assigns p, q, r, LA[0..128-1][0..128-1]; loop variant n - p; */
     for (p = 0; p < n; p++) {
-        /*@ loop invariant 0 <= q <= n; loop assigns q, r, LA[p][0..DMAX-1]; loop variant n - q; */
+        /*@ loop invariant 0 <= q <= n; loop assigns q, r, LA[p][0..128-1]; loop variant n - q; */
         for (q = 0; q < n; q++) {
             double acc = 0.0;
             /*@ loop invariant 0 <= r <= rows; loop assigns r, acc; loop variant rows - r; */
@@ -62,14 +62,14 @@ static void gram_cols(double A[DMAX][DMAX], int rows, int n, int add)
 }
 
 /* LA[0..n-1][0..n-1] (+)= A A^T, A de taille n x cols */
-/*@ requires 0 <= cols <= DMAX && 0 <= n <= DMAX;
-    assigns LA[0..DMAX-1][0..DMAX-1]; */
+/*@ requires 0 <= cols <= 128 && 0 <= n <= 128;
+    assigns LA[0..128-1][0..128-1]; */
 static void gram_rows(double A[DMAX][DMAX], int n, int cols, int add)
 {
     int p, q, c;
-    /*@ loop invariant 0 <= p <= n; loop assigns p, q, c, LA[0..DMAX-1][0..DMAX-1]; loop variant n - p; */
+    /*@ loop invariant 0 <= p <= n; loop assigns p, q, c, LA[0..128-1][0..128-1]; loop variant n - p; */
     for (p = 0; p < n; p++) {
-        /*@ loop invariant 0 <= q <= n; loop assigns q, c, LA[p][0..DMAX-1]; loop variant n - q; */
+        /*@ loop invariant 0 <= q <= n; loop assigns q, c, LA[p][0..128-1]; loop variant n - q; */
         for (q = 0; q < n; q++) {
             double acc = 0.0;
             /*@ loop invariant 0 <= c <= cols; loop assigns c, acc; loop variant cols - c; */
@@ -81,15 +81,15 @@ static void gram_rows(double A[DMAX][DMAX], int n, int cols, int add)
 
 /* Jacobi cyclique borne sur LA[0..n-1][0..n-1] symetrique : *zm = nb de valeurs propres <= EIG_TOL,
  * *sumlog = somme des ln des autres. Retour 0 ok, 2 echec (non convergence ou valeur non finie). */
-/*@ requires 0 <= n <= DMAX; requires \valid(zm) && \valid(sumlog) && \separated(zm, sumlog);
-    assigns LA[0..DMAX-1][0..DMAX-1], *zm, *sumlog;
+/*@ requires 0 <= n <= 128; requires \valid(zm) && \valid(sumlog) && \separated(zm, sumlog);
+    assigns LA[0..128-1][0..128-1], *zm, *sumlog;
     ensures \result == 0 || \result == 2; */
 static int jacobi_logdet(int n, int *zm, double *sumlog)
 {
     int sweep, p, q, k, converged = 0, z = 0;
     double sl = 0.0;
-    /*@ loop invariant 0 <= sweep <= MAX_SWEEPS; loop assigns sweep, p, q, k, converged, LA[0..DMAX-1][0..DMAX-1];
-        loop variant MAX_SWEEPS - sweep; */
+    /*@ loop invariant 0 <= sweep <= 60; loop assigns sweep, p, q, k, converged, LA[0..128-1][0..128-1];
+        loop variant 60 - sweep; */
     for (sweep = 0; sweep < MAX_SWEEPS && !converged; sweep++) {
         double off = 0.0;
         /*@ loop invariant 0 <= p <= n; loop assigns p, q, off; loop variant n - p; */
@@ -99,9 +99,9 @@ static int jacobi_logdet(int n, int *zm, double *sumlog)
         }
         if (off <= OFF_TOL) { converged = 1; }
         else {
-            /*@ loop invariant 0 <= p <= n; loop assigns p, q, k, LA[0..DMAX-1][0..DMAX-1]; loop variant n - p; */
+            /*@ loop invariant 0 <= p <= n; loop assigns p, q, k, LA[0..128-1][0..128-1]; loop variant n - p; */
             for (p = 0; p + 1 < n; p++) {
-                /*@ loop invariant p + 1 <= q <= n; loop assigns q, k, LA[0..DMAX-1][0..DMAX-1]; loop variant n - q; */
+                /*@ loop invariant p + 1 <= q <= n; loop assigns q, k, LA[0..128-1][0..128-1]; loop variant n - q; */
                 for (q = p + 1; q < n; q++) {
                     double apq = LA[p][q];
                     if (apq > 1.0e-300 || apq < -1.0e-300) {
@@ -116,8 +116,8 @@ static int jacobi_logdet(int n, int *zm, double *sumlog)
                         LA[p][p] = app - t * apq;
                         LA[q][q] = aqq + t * apq;
                         LA[p][q] = 0.0; LA[q][p] = 0.0;
-                        /*@ loop invariant 0 <= k <= n; loop assigns k, LA[0..DMAX-1][p], LA[0..DMAX-1][q],
-                            LA[p][0..DMAX-1], LA[q][0..DMAX-1]; loop variant n - k; */
+                        /*@ loop invariant 0 <= k <= n; loop assigns k, LA[0..128-1][p], LA[0..128-1][q],
+                            LA[p][0..128-1], LA[q][0..128-1]; loop variant n - k; */
                         for (k = 0; k < n; k++) {
                             if (k != p && k != q) {
                                 double akp = LA[k][p], akq = LA[k][q];
@@ -146,7 +146,7 @@ static int jacobi_logdet(int n, int *zm, double *sumlog)
     return 0;
 }
 
-/*@ requires 0 <= V <= NMAX && 0 <= E <= NMAX && 0 <= T <= NMAX;
+/*@ requires 0 <= V <= 64 && 0 <= E <= 64 && 0 <= T <= 64;
     assigns \nothing; */
 static int validate(int V, int E, int T, const Edge *edges, const Tri *tris)
 {
@@ -185,12 +185,12 @@ int grid_torsion_eval(int V, int E, int T, const Edge *edges, const Tri *tris,
     double s0 = 0.0, s1 = 0.0, s2 = 0.0;
     if (!validate(V, E, T, edges, tris)) return 2;
     zero_mat(D0); zero_mat(D1);
-    /*@ loop invariant 0 <= e <= E; loop assigns e, D0[0..DMAX-1][0..DMAX-1]; loop variant E - e; */
+    /*@ loop invariant 0 <= e <= E; loop assigns e, D0[0..128-1][0..128-1]; loop variant E - e; */
     for (e = 0; e < E; e++) {
         put_block(D0, e, edges[e].u, -edges[e].c, -edges[e].s);
         put_block(D0, e, edges[e].v, 1.0, 0.0);
     }
-    /*@ loop invariant 0 <= t <= T; loop assigns t, D1[0..DMAX-1][0..DMAX-1]; loop variant T - t; */
+    /*@ loop invariant 0 <= t <= T; loop assigns t, D1[0..128-1][0..128-1]; loop variant T - t; */
     for (t = 0; t < T; t++) {
         put_block(D1, t, tris[t].ejk, 1.0, 0.0);
         put_block(D1, t, tris[t].eik, -1.0, 0.0);
