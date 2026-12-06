@@ -1,0 +1,6 @@
+file: c/grid_torsion_kernel.c
+sha256: a88dc6429e745f15e230dd2904b107603d2aa035434af0d6737a20666932f760
+frama-c: 33.0 (Arsenic)
+alt-ergo: v2.6.2
+command: frama-c -wp -wp-rte -wp-prover alt-ergo -wp-timeout 30 c/grid_torsion_kernel.c
+result: 555/663 goals proved, 108 timeouts (open); no goal disproved

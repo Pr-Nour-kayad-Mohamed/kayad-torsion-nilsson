@@ -162,9 +162,12 @@ static int validate(int V, int E, int T, const Edge *edges, const Tri *tris)
     if (V < 1 || V > NMAX || E < 1 || E > NMAX || T < 0 || T > NMAX) return 0;
     /*@ loop invariant 0 <= e <= E;
     loop invariant \forall integer i; 0 <= i < e ==> 0 <= edges[i].u < edges[i].v < V;
+    loop invariant \forall integer i; 0 <= i < e ==> -2.0 <= edges[i].c <= 2.0 && -2.0 <= edges[i].s <= 2.0;
     loop assigns e; loop variant E - e; */
     for (e = 0; e < E; e++) {
-        double n2 = edges[e].c * edges[e].c + edges[e].s * edges[e].s;
+        double n2;
+        if (!(edges[e].c >= -2.0 && edges[e].c <= 2.0 && edges[e].s >= -2.0 && edges[e].s <= 2.0)) return 0;
+        n2 = edges[e].c * edges[e].c + edges[e].s * edges[e].s;
         if (edges[e].u < 0 || edges[e].v >= V || edges[e].u >= edges[e].v) return 0;
         if (!isfinite(n2) || n2 < 1.0 - FLAT_TOL || n2 > 1.0 + FLAT_TOL) return 0;
     }

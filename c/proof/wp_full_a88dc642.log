@@ -1,0 +1,191 @@
+[kernel] Parsing c/grid_torsion_kernel.c (with preprocessing)
+[kernel:parser:decimal-float] c/grid_torsion_kernel.c:111: Warning: 
+  Floating-point constant 1.0e-300 is not represented exactly. Will use 0x1.56e1fc2f8f359p-997.
+  (warn-once: no further messages from category 'parser:decimal-float' will be emitted)
+[wp] Running WP plugin...
+[wp] Warning: Skipped RTE guards: unaligned pointers (\aligned not supported)
+[wp] Warning: Skipped RTE guards: invalid function pointer calls (\valid_function not supported)
+[rte:annot] annotating function gram_cols
+[rte:annot] annotating function gram_rows
+[rte:annot] annotating function grid_torsion_eval
+[kernel:annot:missing-spec] FRAMAC_SHARE/libc/math.h:2178: Warning: 
+  Neither code nor explicit exits and terminates for function __finite,
+  generating default clauses. See -generated-spec-* options for more info.
+[rte:annot] annotating function jacobi_logdet
+[kernel:annot:missing-spec] FRAMAC_SHARE/libc/math.h:1058: Warning: 
+  Neither code nor explicit exits and terminates for function log, generating
+  default clauses. See -generated-spec-* options for more info.
+[kernel:annot:missing-spec] FRAMAC_SHARE/libc/math.h:1529: Warning: 
+  Neither code nor explicit exits and terminates for function sqrt, generating
+  default clauses. See -generated-spec-* options for more info.
+[rte:annot] annotating function put_block
+[rte:annot] annotating function validate
+[rte:annot] annotating function zero_mat
+[wp] Computing [100 goals...]
+[wp] Computing [200 goals...]
+[wp] Computing [300 goals...]
+[wp] Computing [400 goals...]
+[wp] Computing [500 goals...]
+[wp] Computing [600 goals...]
+[wp] 655 goals scheduled
+[wp] [Timeout] typed_grid_torsion_eval_assert_rte_is_nan_or_infinite_2 (Qed 85ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assert_rte_is_nan_or_infinite (Qed 85ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_loop_invariant_established (Qed 70ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_loop_invariant_2_established (Qed 93ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assert_rte_mem_access_9 (Qed 224ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assert_rte_signed_overflow_5 (Qed 117ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assert_rte_signed_overflow_4 (Qed 122ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assert_rte_mem_access_11 (Qed 199ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assert_rte_signed_overflow_6 (Qed 139ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assert_rte_signed_overflow_14 (Qed 175ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assert_rte_is_nan_or_infinite_4 (Qed 617ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assert_rte_is_nan_or_infinite_7 (Qed 726ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assert_rte_is_nan_or_infinite_6 (Qed 614ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_loop_assigns_part4 (Qed 177ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_loop_assigns_part3 (Qed 182ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_loop_assigns_part2 (Qed 183ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_loop_assigns_2_part5 (Qed 262ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_loop_assigns_2_part4 (Qed 280ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_loop_assigns_2_part3 (Qed 260ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_loop_assigns_2_part2 (Qed 257ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_normal_part04 (Qed 60ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_normal_part11 (Qed 192ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_normal_part10 (Qed 150ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_normal_part09 (Qed 165ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_normal_part07 (Qed 125ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_normal_part05 (Qed 67ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_normal_part14 (Qed 150ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_normal_part20 (Qed 318ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_normal_part19 (Qed 296ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_normal_part16 (Qed 460ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_normal_part15 (Qed 173ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_exit_part07 (Qed 143ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_exit_part06 (Qed 98ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_exit_part04 (Qed 67ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_exit_part03 (Qed 61ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_exit_part12 (Qed 253ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_exit_part11 (Qed 184ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_exit_part10 (Qed 147ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_exit_part17 (Qed 158ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_exit_part15 (Qed 181ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_exit_part14 (Qed 137ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_exit_part22 (Qed 357ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_exit_part21 (Qed 275ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_exit_part19 (Qed 534ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_assigns_exit_part18 (Qed 206ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_call_put_block_3_requires_2 (Qed 131ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_call_put_block_2_requires_2 (Qed 152ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_call_put_block_requires_2 (Qed 107ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_call_gram_cols_requires_2 (Qed 145ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_call_put_block_5_requires_2 (Qed 240ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_call_put_block_4_requires_2 (Qed 172ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_grid_torsion_eval_call_gram_cols_2_requires_2 (Qed 155ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_put_block_assert_rte_is_nan_or_infinite (Qed 8ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_gram_cols_assert_rte_is_nan_or_infinite_2 (Qed 40ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_gram_cols_assert_rte_is_nan_or_infinite (Qed 39ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_gram_cols_assert_rte_is_nan_or_infinite_3 (Qed 50ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_gram_cols_loop_assigns_part3 (Qed 34ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_gram_cols_loop_assigns_part2 (Qed 29ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_gram_cols_assigns_part2 (Qed 24ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_gram_rows_assert_rte_is_nan_or_infinite (Qed 36ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_gram_rows_assert_rte_is_nan_or_infinite_2 (Qed 42ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_gram_rows_assert_rte_is_nan_or_infinite_3 (Qed 53ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_gram_rows_loop_assigns_part3 (Qed 35ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_gram_rows_loop_assigns_part2 (Qed 31ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_gram_rows_assigns_part2 (Qed 22ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_2 (Qed 106ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite (Qed 95ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_6 (Qed 546ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_5 (Qed 602ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_4 (Qed 555ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_11 (Qed 1.2s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_10 (Qed 1.1s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_8 (Qed 570ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_15 (Qed 1.3s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_13 (Qed 1s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_16 (Qed 1.1s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_18 (Qed 1.4s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_17 (Qed 1.3s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_20 (Qed 1.2s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_23 (Qed 1.5s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_22 (Qed 1.8s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_21 (Qed 1.6s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_26 (Qed 1.8s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_25 (Qed 1.6s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_24 (Qed 1.7s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_is_nan_or_infinite_27 (Qed 265ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assert_rte_signed_overflow_9 (Qed 267ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_loop_assigns_part4 (Qed 197ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_loop_assigns_part2 (Qed 400ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_loop_assigns_5_part02 (Qed 2.8s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_loop_assigns_4_part3 (Qed 187ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_loop_assigns_4_part2 (Qed 184ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_loop_assigns_5_part14 (Qed 1.6s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_loop_assigns_5_part13 (Qed 1.7s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_loop_assigns_5_part12 (Qed 1.5s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_loop_assigns_5_part11 (Qed 1.6s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_loop_assigns_5_part10 (Qed 1.7s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_loop_assigns_6_part3 (Qed 1.8s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_loop_assigns_6_part2 (Qed 1.9s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_loop_assigns_6_part5 (Qed 1.8s) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assigns_normal_part03 (Qed 61ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assigns_exit_part07 (Qed 134ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assigns_exit_part03 (Qed 54ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_jacobi_logdet_assigns_exit_part09 (Qed 204ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_validate_assert_rte_is_nan_or_infinite_8 (Qed 262ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_validate_assert_rte_is_nan_or_infinite_9 (Qed 267ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_validate_assert_rte_is_nan_or_infinite_14 (Qed 281ms) (Alt-Ergo) (Cached)
+[wp] [Timeout] typed_validate_assert_rte_is_nan_or_infinite_15 (Qed 366ms) (Alt-Ergo) (Cached)
+[wp] [Cache] found:178, updated:6
+[wp] Proved goals:  555 / 663
+  Terminating:       4
+  Unreachable:       4
+  Qed:             471 (5ms-116ms-6.6s)
+  Alt-Ergo 2.6.2:   76 (114ms-2.3s-23.8s)
+  Timeout:         108
+[wp] c/grid_torsion_kernel.c:199: Warning: 
+  Memory model hypotheses for function 'grid_torsion_eval':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &(D0[0]) + (..), &(D1[0]) + (..), &(LA[0]) + (..), {b0, b1, b2}
+           );
+       requires
+         \separated(
+           edges + (..), &(D0[0]) + (..), &(D1[0]) + (..), &(LA[0]) + (..)
+           );
+       requires
+         \separated(
+           tris + (..), &(D0[0]) + (..), &(D1[0]) + (..), &(LA[0]) + (..)
+           );
+       requires
+         \separated(b0, &(D0[0]) + (..), &(D1[0]) + (..), &(LA[0]) + (..));
+       requires
+         \separated(b1, &(D0[0]) + (..), &(D1[0]) + (..), &(LA[0]) + (..));
+       requires
+         \separated(b2, &(D0[0]) + (..), &(D1[0]) + (..), &(LA[0]) + (..));
+       requires
+         \separated(ln_tau, &(D0[0]) + (..), &(D1[0]) + (..), &(LA[0]) + (..));
+     */
+  int grid_torsion_eval(int V, int E, int T, Edge const *edges,
+                        Tri const *tris, double *ln_tau, int *b0, int *b1,
+                        int *b2);
+[wp] c/grid_torsion_kernel.c:52: Warning: 
+  Memory model hypotheses for function 'gram_cols':
+  /*@ behavior wp_typed:
+        requires \separated(A + (..), &(LA[0]) + (..)); */
+  static void gram_cols(double A[128][2 * 64], int rows, int n, int add);
+[wp] c/grid_torsion_kernel.c:71: Warning: 
+  Memory model hypotheses for function 'gram_rows':
+  /*@ behavior wp_typed:
+        requires \separated(A + (..), &(LA[0]) + (..)); */
+  static void gram_rows(double A[128][2 * 64], int n, int cols, int add);
+[wp] c/grid_torsion_kernel.c:91: Warning: 
+  Memory model hypotheses for function 'jacobi_logdet':
+  /*@
+     behavior wp_typed:
+       requires \separated(sumlog, &(LA[0]) + (..), &__fc_errno);
+       requires \separated(zm, &(LA[0]) + (..), &__fc_errno);
+     */
+  static int jacobi_logdet(int n, int *zm, double *sumlog);
