@@ -1,0 +1,14 @@
+== Anneau n=14 (chi=0) : tau = |1 - e^{i Phi}| ==
+Phi= 0.0 chi=0 Betti_U=(1, 1, 0) ln_tau=+2.639057 ln|1-e^iPhi|=+nan chain_err=0.0e+00
+Phi= 0.1 chi=0 Betti_U=(0, 0, 0) ln_tau=-2.303002 ln|1-e^iPhi|=-2.303002 chain_err=0.0e+00
+Phi= 0.5 chi=0 Betti_U=(0, 0, 0) ln_tau=-0.703586 ln|1-e^iPhi|=-0.703586 chain_err=0.0e+00
+Phi= 1.0 chi=0 Betti_U=(0, 0, 0) ln_tau=-0.042020 ln|1-e^iPhi|=-0.042020 chain_err=0.0e+00
+Phi= 2.0 chi=0 Betti_U=(0, 0, 0) ln_tau=+0.520543 ln|1-e^iPhi|=+0.520543 chain_err=0.0e+00
+Phi= 3.0 chi=0 Betti_U=(0, 0, 0) ln_tau=+0.690639 ln|1-e^iPhi|=+0.690639 chain_err=0.0e+00
+== Tore triangule 4x4 (chi=0) : tau=1 attendu ==
+V,E,T=16,48,32 (a,b)=(0.7,0.3) chi=0 Betti_U=(0, 0, 0) ln_tau=-6.39e-14 flat=1.6e-16 chain_err=4.4e-16
+V,E,T=16,48,32 (a,b)=(1.5,2.2) chi=0 Betti_U=(0, 0, 0) ln_tau=+2.13e-14 flat=1.6e-16 chain_err=4.4e-16
+V,E,T=16,48,32 (a,b)=(3.0,0.1) chi=0 Betti_U=(0, 0, 0) ln_tau=+3.55e-15 flat=2.5e-16 chain_err=6.2e-16
+== IEEE 14-bus (20 branches) ==
+V,E,T = 14 20 5 chi = -1 Betti non tordus = (1, 2, 0)
+=> chi != 0 : aucun fibre plat U(1) ne rend ce complexe acyclique ; torsion de Reidemeister non definie.

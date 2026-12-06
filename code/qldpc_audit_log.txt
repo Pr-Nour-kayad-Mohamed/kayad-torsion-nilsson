@@ -1,0 +1,4 @@
+{'name': 'Steane [[7,1,3]]', 'n': 7, 'commute': True, 'rank_X': 3, 'rank_Z': 3, 'k': 1, 'max_row_weight': 4, 'max_col_weight': 3}
+{'name': 'Torique 3x3', 'n': 18, 'commute': True, 'rank_X': 8, 'rank_Z': 8, 'k': 2, 'max_row_weight': 4, 'max_col_weight': 2}
+{'name': 'Torique 4x4', 'n': 32, 'commute': True, 'rank_X': 15, 'rank_Z': 15, 'k': 2, 'max_row_weight': 4, 'max_col_weight': 2}
+{'name': 'Torique 5x5', 'n': 50, 'commute': True, 'rank_X': 24, 'rank_Z': 24, 'k': 2, 'max_row_weight': 4, 'max_col_weight': 2}
